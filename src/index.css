@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f5f5f5;
+  --bg-panel: #ffffff;
+  --bg-surface-hover: #f0f0f0;
+  --bg-input: #f5f5f5;
+  --bg-input-hover: #ebebeb;
+  --border-panel: #e6e6e6;
+  --border-subtle: #ededed;
+  --text-primary: #1e1e1e;
+  --text-secondary: #6e6e6e;
+  --text-tertiary: #9e9e9e;
+  --accent: #0d99ff;
+  --accent-soft: rgba(13, 153, 255, 0.12);
+  --shadow-island: 0 2px 14px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --bg-canvas: #1e1e1e;
+  --bg-panel: #2c2c2c;
+  --bg-surface-hover: #383838;
+  --bg-input: #383838;
+  --bg-input-hover: #424242;
+  --border-panel: #3c3c3c;
+  --border-subtle: #353535;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #808080;
+  --accent: #0c8ce9;
+  --accent-soft: rgba(12, 140, 233, 0.2);
+  --shadow-island: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom sleek Figma-like scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+.figma-island {
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-island);
+  border-radius: 13px;
+}
+
+.figma-popover {
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-popover);
+  border-radius: 10px;
+}
+
+.figma-input {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  height: 24px;
+  font-size: 11px;
+  transition: border-color 0.1s ease, background 0.1s ease;
+}
+
+.figma-input:hover {
+  background: var(--bg-input-hover);
+}
+
+.figma-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-panel);
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
